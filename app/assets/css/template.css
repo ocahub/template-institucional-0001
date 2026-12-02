@@ -185,7 +185,7 @@ html, body { margin: 0; }
 .i-rows div:first-child { border-top: 0; }
 .i-float { position: absolute; background: #fff; border-radius: 14px; box-shadow: 0 24px 50px -20px rgb(var(--i-dark) / .45); padding: 12px 14px; font-size: 12.5px; display: flex; gap: 10px; align-items: center; }
 .i-float b { font-family: var(--i-display); display: block; font-size: 13.5px; color: rgb(var(--i-dark)); }
-.i-float--a { left: -34px; bottom: 120px; }
+.i-float--a { left: -34px; bottom: 190px; }
 .i-float--b { right: -18px; top: 46px; }
 
 /* ---- Faixa de confiança ---- */
