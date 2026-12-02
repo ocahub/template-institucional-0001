@@ -1,7 +1,7 @@
 {
   "id": "template-institucional-0001",
   "name": "Institucional 0001 · Barro",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Site corporativo de empresa de tecnologia ou serviços: abertura com a tela do produto, soluções em cartões, linhas com telas ilustrativas (processo, agenda, contrato), para quem, prateleira de produtos, serviços em faixa escura, números, perguntas, planos e contato que abre o WhatsApp com a mensagem pronta. Cores de um prato de barro nordestino (verde, laranja, mostarda e terra) e Plus Jakarta Sans. Sem loja na vitrine: serve aos planos só de site.",
   "cover": "preview.png",
   "screenshot": "preview-full.jpg",
@@ -3899,6 +3899,86 @@
       ]
     },
     {
+      "type": "signup",
+      "label": "Contratação (planos da plataforma)",
+      "group": "Contato",
+      "description": "A contratação pelo site: os módulos e planos da plataforma, os dados da empresa, os termos e o contrato para aceitar e o pagamento da adesão (o acesso chega por e-mail depois de pago). A página não entra no Google.",
+      "skeleton": [
+        "eyebrow title text",
+        "chips:4",
+        "cards:3"
+      ],
+      "fields": [
+        {
+          "key": "anchor",
+          "label": "Âncora",
+          "type": "text",
+          "optional": true,
+          "help": "Um nome sem espaços (ex.: servicos) para links como /#servicos."
+        },
+        {
+          "key": "eyebrow",
+          "label": "Chamada pequena",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "title",
+          "label": "Título",
+          "type": "text",
+          "help": "Entre *asteriscos* sai na cor de destaque. Ex.: Tecnologia que *trabalha por você*."
+        },
+        {
+          "key": "text",
+          "label": "Texto",
+          "type": "area",
+          "optional": true
+        },
+        {
+          "key": "apiBase",
+          "label": "Endereço da API da plataforma",
+          "type": "text",
+          "help": "Ex.: https://api.ocahub.com.br/core. Os planos, os contratos e o cadastro vêm dela."
+        },
+        {
+          "key": "modules",
+          "label": "Módulos mostrados",
+          "type": "area",
+          "optional": true,
+          "help": "O endereço de cada módulo, um por linha (ex.: ecommerce). Vazio: todos os publicados no site."
+        },
+        {
+          "key": "doneTitle",
+          "label": "Título do fim",
+          "type": "text",
+          "help": "Entre *asteriscos* sai na cor de destaque. Ex.: Tecnologia que *trabalha por você*."
+        },
+        {
+          "key": "paidText",
+          "label": "Texto ao voltar do pagamento",
+          "type": "area"
+        },
+        {
+          "key": "doneText",
+          "label": "Texto do plano sem adesão",
+          "type": "area"
+        },
+        {
+          "key": "button",
+          "label": "Botão",
+          "type": "text",
+          "optional": true,
+          "help": "Vazio: sem botão."
+        },
+        {
+          "key": "link",
+          "label": "Link do botão",
+          "type": "text",
+          "help": "Ex.: /contato, /solucoes#site, /#planos ou um endereço completo (https://...). Vazio: abre o WhatsApp da empresa (se houver)."
+        }
+      ]
+    },
+    {
       "type": "plans",
       "label": "Planos",
       "group": "Conteúdo",
@@ -4916,6 +4996,19 @@
       ],
       "note": "Valores mensais.",
       "tone": "branco"
+    },
+    "signup": {
+      "anchor": "contratar",
+      "eyebrow": "Contratação",
+      "title": "Escolha o plano e *comece hoje.*",
+      "text": "Cadastro, contrato e pagamento numa página só.",
+      "apiBase": "",
+      "modules": "",
+      "doneTitle": "Tudo certo por aqui.",
+      "paidText": "Assim que o pagamento for confirmado, enviamos o acesso ao painel para o seu e-mail. Confira também a caixa de spam.",
+      "doneText": "O seu plano já está ativo. Enviamos o acesso ao painel para o seu e-mail.",
+      "button": "Voltar ao início",
+      "link": "/"
     },
     "text": {
       "anchor": "",
