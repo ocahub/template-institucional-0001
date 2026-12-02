@@ -3982,7 +3982,7 @@
       "type": "plans",
       "label": "Planos",
       "group": "Conteúdo",
-      "description": "Planos em cartões: módulo, nome, para quem, preço e período, o que inclui (✓) e o que não inclui (–), selo e botão. O plano em destaque ganha a borda na cor da marca.",
+      "description": "Planos em cartões: módulo, nome, para quem, preço e período, o que inclui (✓) e o que não inclui (–), selo e botão. O plano em destaque ganha a borda na cor da marca. Opcional: primeiro um cartão por módulo, o clique mostra os planos dele.",
       "skeleton": [
         "eyebrow title text",
         "cards:3"
@@ -4117,6 +4117,48 @@
             "button": "Contratar",
             "link": "/contato"
           }
+        },
+        {
+          "key": "byModule",
+          "label": "Mostrar primeiro os módulos",
+          "type": "select",
+          "options": [
+            {
+              "value": "nao",
+              "label": "Não: todos os planos juntos"
+            },
+            {
+              "value": "sim",
+              "label": "Sim: um cartão por módulo, o clique mostra os planos dele"
+            }
+          ],
+          "help": "Usa o campo Módulo de cada plano. Planos sem módulo ficam ao lado dos módulos."
+        },
+        {
+          "key": "modules",
+          "label": "Descrição dos módulos",
+          "type": "items",
+          "min": 0,
+          "max": 12,
+          "itemTitle": "name",
+          "fields": [
+            {
+              "key": "name",
+              "label": "Módulo",
+              "type": "text",
+              "help": "Igual ao campo Módulo dos planos."
+            },
+            {
+              "key": "text",
+              "label": "Descrição",
+              "type": "area"
+            }
+          ],
+          "newItem": {
+            "name": "",
+            "text": ""
+          },
+          "optional": true
         },
         {
           "key": "note",
@@ -4995,6 +5037,8 @@
         }
       ],
       "note": "Valores mensais.",
+      "byModule": "nao",
+      "modules": [],
       "tone": "branco"
     },
     "signup": {

@@ -34,7 +34,9 @@ const form = reactive({ holderType: 'COMPANY', displayName: '', legalName: '', c
 
 const brl = (v: number) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
 const shown = computed(() => modules.value.filter(m => !only.value.length || only.value.includes(m.slug)).filter(m => m.plans.length))
-const current = computed(() => shown.value.find(m => m.slug === tab.value) ?? shown.value[0])
+// Primeiro o módulo, depois os planos dele; com um módulo só, vai direto aos planos.
+const current = computed(() => shown.value.length === 1 ? shown.value[0] : shown.value.find(m => m.slug === tab.value))
+const fromPrice = (m: Module) => Math.min(...m.plans.map(pl => pl.monthlyFee))
 const adhesion = computed(() => plan.value?.adhesionAmount ?? 0)
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
@@ -53,10 +55,16 @@ onMounted(async () => {
     const wanted = String(route.query.plano ?? '')
     const m = shown.value.find(x => x.plans.some(pl => pl.id === wanted))
     if (m) { tab.value = m.slug; choose(m.plans.find(pl => pl.id === wanted)!) }
+    else if (route.query.modulo && shown.value.some(x => x.slug === route.query.modulo)) tab.value = String(route.query.modulo)
   } catch (e) {
     loadError.value = (e as Error).message
   }
 })
+
+function openModule(m: Module) {
+  tab.value = m.slug
+  rhTrack('select_content', { content_type: 'modulo', item_id: m.slug, content_name: m.name })
+}
 
 function choose(pl: Plan) {
   plan.value = pl
@@ -105,7 +113,7 @@ async function submit() {
 }
 
 const allRead = computed(() => docs.value.length > 0 && docs.value.every(d => read[d.templateId]))
-const steps = ['Plano', 'Sua empresa', 'Contrato', 'Pronto']
+const steps = ['Módulo e plano', 'Sua empresa', 'Contrato', 'Pronto']
 </script>
 
 <template>
@@ -121,12 +129,23 @@ const steps = ['Plano', 'Sua empresa', 'Contrato', 'Pronto']
 
       <!-- 1. Plano -->
       <div v-if="step === 1 && !editing">
-        <div v-if="shown.length > 1" class="i-modtabs" role="tablist">
-          <button v-for="m in shown" :key="m.slug" type="button" role="tab" :aria-selected="current?.slug === m.slug" :class="{ on: current?.slug === m.slug }" @click="tab = m.slug">{{ m.name }}</button>
+        <div v-if="!current && shown.length" class="i-plans">
+          <button v-for="m in shown" :key="m.slug" type="button" class="i-plan i-modcard" :data-module="m.name" @click="openModule(m)">
+            <small class="i-plan__group">Módulo</small>
+            <h3>{{ m.name }}</h3>
+            <p v-if="m.description" class="i-muted">{{ m.description }}</p>
+            <p class="i-modcard__meta">{{ m.plans.length }} {{ m.plans.length === 1 ? 'plano' : 'planos' }} · a partir de <b>{{ brl(fromPrice(m)) }}</b>/mês</p>
+            <span class="i-btn i-btn--line i-btn--full">Ver os planos</span>
+          </button>
+        </div>
+        <div v-if="current && shown.length > 1" class="i-modback">
+          <button type="button" class="i-link" @click="tab = ''">← Todos os módulos</button>
+          <h3>{{ current.name }}</h3>
+          <p v-if="current.description" class="i-muted">{{ current.description }}</p>
         </div>
         <div v-if="current" class="i-plans">
           <div v-for="pl in current.plans" :key="pl.id" class="i-plan" :data-plan="pl.name">
-            <small class="i-plan__group">{{ current.name }}</small>
+            <small v-if="shown.length === 1" class="i-plan__group">{{ current.name }}</small>
             <h3>{{ pl.name }}</h3>
             <p class="i-muted">{{ pl.description }}</p>
             <div class="price">{{ brl(pl.monthlyFee) }} <small>/mês</small></div>
@@ -136,7 +155,7 @@ const steps = ['Plano', 'Sua empresa', 'Contrato', 'Pronto']
             <button type="button" class="i-btn i-btn--primary i-btn--full" @click="choose(pl)">Contratar o {{ pl.name }}</button>
           </div>
         </div>
-        <p v-else-if="!loadError && api" class="i-muted">Carregando os planos…</p>
+        <p v-if="!shown.length && !loadError && api" class="i-muted">Carregando os planos…</p>
       </div>
 
       <!-- 2. Empresa -->
