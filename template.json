@@ -3982,7 +3982,7 @@
       "type": "plans",
       "label": "Planos",
       "group": "Conteúdo",
-      "description": "Planos em cartões: módulo, nome, para quem, preço e período, o que inclui (✓) e o que não inclui (–), selo e botão. O plano em destaque ganha a borda na cor da marca. Opcional: primeiro um cartão por módulo, o clique mostra os planos dele.",
+      "description": "Planos em cartões: módulo, nome, para quem, preço e período, o que inclui (✓) e o que não inclui (–), selo e botão. O plano em destaque ganha a borda na cor da marca. Opcional: primeiro um cartão por módulo, que leva à página do módulo (ex.: /planos/holistico) ou mostra os planos dele ali mesmo.",
       "skeleton": [
         "eyebrow title text",
         "cards:3"
@@ -4132,11 +4132,11 @@
               "label": "Sim: um cartão por módulo, o clique mostra os planos dele"
             }
           ],
-          "help": "Usa o campo Módulo de cada plano. Planos sem módulo ficam ao lado dos módulos."
+          "help": "Um cartão por módulo (lista Módulos ou o campo Módulo dos planos). Planos sem módulo ficam ao lado dos módulos."
         },
         {
           "key": "modules",
-          "label": "Descrição dos módulos",
+          "label": "Módulos",
           "type": "items",
           "min": 0,
           "max": 12,
@@ -4146,17 +4146,33 @@
               "key": "name",
               "label": "Módulo",
               "type": "text",
-              "help": "Igual ao campo Módulo dos planos."
+              "help": "Igual ao campo Módulo dos planos (se os planos estiverem nesta seção)."
             },
             {
               "key": "text",
               "label": "Descrição",
               "type": "area"
+            },
+            {
+              "key": "price",
+              "label": "A partir de",
+              "type": "text",
+              "optional": true,
+              "help": "Ex.: R$ 99. Vazio: o menor preço dos planos dele nesta seção."
+            },
+            {
+              "key": "link",
+              "label": "Página do módulo",
+              "type": "text",
+              "optional": true,
+              "help": "Ex.: /planos/holistico (uma página com os planos dele). Vazio: o clique mostra os planos aqui mesmo."
             }
           ],
           "newItem": {
             "name": "",
-            "text": ""
+            "text": "",
+            "price": "",
+            "link": ""
           },
           "optional": true
         },

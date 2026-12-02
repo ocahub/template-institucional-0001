@@ -61,8 +61,16 @@ onMounted(async () => {
   }
 })
 
+// O módulo escolhido vai para o endereço (?modulo=): o "voltar" do navegador volta aos módulos.
+const router = useRouter()
+watch(() => route.query.modulo, v => { if (step.value === 1) tab.value = String(v ?? '') })
+function allModules() {
+  tab.value = ''
+  if (route.query.modulo) router.push({ query: { ...route.query, modulo: undefined } })
+}
 function openModule(m: Module) {
   tab.value = m.slug
+  router.push({ query: { ...route.query, modulo: m.slug } })
   rhTrack('select_content', { content_type: 'modulo', item_id: m.slug, content_name: m.name })
 }
 
@@ -139,7 +147,7 @@ const steps = ['Módulo e plano', 'Sua empresa', 'Contrato', 'Pronto']
           </button>
         </div>
         <div v-if="current && shown.length > 1" class="i-modback">
-          <button type="button" class="i-link" @click="tab = ''">← Todos os módulos</button>
+          <button type="button" class="i-link" @click="allModules">← Todos os módulos</button>
           <h3>{{ current.name }}</h3>
           <p v-if="current.description" class="i-muted">{{ current.description }}</p>
         </div>

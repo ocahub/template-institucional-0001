@@ -428,7 +428,7 @@ a.i-module:hover { transform: translateY(-3px); box-shadow: 0 26px 50px -34px rg
 .i-steps li.on { border-color: rgb(var(--i-brand)); color: rgb(var(--i-dark)); }
 .i-steps li.on b { background: rgb(var(--i-brand)); color: #fff; }
 .i-steps li.done b { background: rgb(var(--i-brand-3)); color: rgb(var(--i-brand)); }
-.i-modcard { display: flex; flex-direction: column; align-items: stretch; text-align: left; font: inherit; color: inherit; cursor: pointer; transition: border-color .15s, transform .15s, box-shadow .15s; }
+.i-modcard { display: flex; flex-direction: column; align-items: stretch; text-align: left; text-decoration: none; font: inherit; color: inherit; cursor: pointer; transition: border-color .15s, transform .15s, box-shadow .15s; }
 .i-modcard:hover { border-color: rgb(var(--i-brand)); transform: translateY(-2px); box-shadow: 0 14px 30px -18px rgb(var(--i-dark) / .35); }
 .i-modcard:focus-visible { outline: 3px solid rgb(var(--i-brand) / .45); outline-offset: 2px; }
 .i-modcard .i-btn { margin-top: auto; }
@@ -518,3 +518,4 @@ a.i-module:hover { transform: translateY(-3px); box-shadow: 0 26px 50px -34px rg
   .i-float { display: none; }
   .i-hero__visual, .i-hero__photo { padding-bottom: 110px; }
 }
+.i-plans > .i-plan:only-child { max-width: 440px; }
