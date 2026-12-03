@@ -526,3 +526,6 @@ a.i-module:hover { transform: translateY(-3px); box-shadow: 0 26px 50px -34px rg
 .i-document .rh-document__body { line-height: 1.75; font-size: 17px; }
 .i-document .rh-document__body :is(h1, h2, h3, h4) { color: rgb(var(--i-dark)); }
 .i-document .rh-document__body a { color: rgb(var(--i-accent-2)); }
+.i-document .rh-document__body ul { list-style: disc; }
+.i-document .rh-document__body ol { list-style: decimal; }
+.i-document .rh-document__body li::marker { color: rgb(var(--i-accent-2)); }
