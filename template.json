@@ -1,7 +1,7 @@
 {
   "id": "template-institucional-0001",
   "name": "Institucional 0001 · Barro",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Site corporativo de empresa de tecnologia ou serviços: abertura com a tela do produto, soluções em cartões, linhas com telas ilustrativas (processo, agenda, contrato), para quem, prateleira de produtos, serviços em faixa escura, números, perguntas, planos e contato que abre o WhatsApp com a mensagem pronta. Cores de um prato de barro nordestino (verde, laranja, mostarda e terra) e Plus Jakarta Sans. Sem loja na vitrine: serve aos planos só de site.",
   "cover": "preview.png",
   "screenshot": "preview-full.jpg",
@@ -4251,6 +4251,73 @@
       ]
     },
     {
+      "type": "document",
+      "label": "Documento (contrato)",
+      "group": "Conteúdo",
+      "description": "O texto em vigor de um contrato da empresa: política de privacidade, termos de uso. Edite o texto em Contratos; uma versão nova aparece no site sozinha.",
+      "skeleton": [
+        "eyebrow title text:8"
+      ],
+      "fields": [
+        {
+          "key": "anchor",
+          "label": "Âncora",
+          "type": "text",
+          "optional": true,
+          "help": "Um nome sem espaços (ex.: servicos) para links como /#servicos."
+        },
+        {
+          "key": "contract",
+          "label": "Contrato",
+          "type": "contract",
+          "help": "Os contratos com versão publicada. Escolher um publica o texto dele no site (sem login); em Contratos você vê quais estão no site."
+        },
+        {
+          "key": "eyebrow",
+          "label": "Chamada pequena",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "title",
+          "label": "Título",
+          "type": "text",
+          "optional": true,
+          "help": "Vazio: só o texto do contrato (que já pode ter o próprio título)."
+        },
+        {
+          "key": "version",
+          "label": "Versão no pé",
+          "type": "select",
+          "options": [
+            {
+              "value": "sim",
+              "label": "Mostrar a versão e a data"
+            },
+            {
+              "value": "nao",
+              "label": "Esconder"
+            }
+          ]
+        },
+        {
+          "key": "tone",
+          "label": "Fundo",
+          "type": "select",
+          "options": [
+            {
+              "value": "branco",
+              "label": "Branco"
+            },
+            {
+              "value": "claro",
+              "label": "Claro"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "type": "footer",
       "label": "Rodapé",
       "group": "Global",
@@ -5095,6 +5162,14 @@
       "floating": "sim",
       "floatingLabel": "Fale no WhatsApp",
       "floatingMessage": "Olá! Vim pelo site."
+    },
+    "document": {
+      "anchor": "",
+      "contract": "",
+      "eyebrow": "",
+      "title": "",
+      "version": "sim",
+      "tone": "branco"
     }
   },
   "defaults": {

@@ -1,6 +1,6 @@
 {
   "name": "template-institucional-0001",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
   "description": "Template institucional 0001 Barro: site corporativo de empresa de tecnologia ou serviços, com seções editáveis no painel e o @ocahub/kit",
@@ -13,7 +13,7 @@
     "typecheck": "nuxt typecheck"
   },
   "dependencies": {
-    "@ocahub/kit": "^0.22.2",
+    "@ocahub/kit": "^0.23.0",
     "nuxt": "^4.5.2"
   },
   "devDependencies": {

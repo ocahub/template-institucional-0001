@@ -519,3 +519,10 @@ a.i-module:hover { transform: translateY(-3px); box-shadow: 0 26px 50px -34px rg
   .i-hero__visual, .i-hero__photo { padding-bottom: 110px; }
 }
 .i-plans > .i-plan:only-child { max-width: 440px; }
+
+/* Documento (00066): política de privacidade, termos - o texto do contrato publicado no site. */
+.i-document { max-width: none; color: rgb(var(--i-ink-2)); font-size: 17px; }
+.i-document--headed { margin-top: 18px; }
+.i-document .rh-document__body { line-height: 1.75; font-size: 17px; }
+.i-document .rh-document__body :is(h1, h2, h3, h4) { color: rgb(var(--i-dark)); }
+.i-document .rh-document__body a { color: rgb(var(--i-accent-2)); }
