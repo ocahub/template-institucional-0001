@@ -4,7 +4,8 @@
  * documentos (termos da plataforma e contrato do plano, na versão vigente) e paga a adesão
  * na página do meio de pagamento. Pago, o acesso chega por e-mail e o plano já vale.
  * Plano sem adesão: aceitou, já vale. Os planos, os documentos e o cadastro vêm da API
- * pública da plataforma (o endereço fica na seção). A página não entra no Google (noindex).
+ * pública da plataforma (o endereço fica na seção). A página entra no Google (00077: era noindex
+ * por engano); só a volta do pagamento (?pago) fica fora. Homologação segue noindex pelo kit.
  */
 const props = defineProps<{ section: { id: string, props: Record<string, any> } }>()
 const p = computed(() => props.section.props)
@@ -12,7 +13,7 @@ const { editing } = useRhSite()
 const company = useRhCompany()
 const route = useRoute()
 
-useSeoMeta({ robots: 'noindex, nofollow' })
+useSeoMeta({ robots: () => (route.query.pago ? 'noindex, nofollow' : undefined) })
 
 interface Plan { id: string, name: string, description: string, monthlyFee: number, setupFee: number, firstFeeAtSignup?: boolean, adhesionAmount?: number, features: { name: string }[] }
 interface Module { slug: string, name: string, description: string, plans: Plan[] }
