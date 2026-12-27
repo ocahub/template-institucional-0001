@@ -13,7 +13,7 @@
     "typecheck": "nuxt typecheck"
   },
   "dependencies": {
-    "@ocahub/kit": "^0.27.6",
+    "@ocahub/kit": "^0.27.7",
     "nuxt": "^4.5.2"
   },
   "devDependencies": {
