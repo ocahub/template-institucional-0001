@@ -68,7 +68,7 @@ function submit() {
           <dl aria-live="polite"><div v-if="topics.length"><dt>Tema</dt><dd>{{ topic || topics[0] }}</dd></div><div><dt>Preferência</dt><dd>{{ when }}</dd></div><div><dt>Onde</dt><dd><RhText path="where" :value="p.where" ph="Por vídeo" /></dd></div></dl>
           <button class="o-submit" type="submit"><RhText path="button" :value="p.button" ph="Pedir este horário" /></button>
           <small role="status">{{ notice || (channel === 'email' ? 'Abrimos o seu e-mail com o pedido pronto. A equipe confirma o horário.' : 'Abrimos o WhatsApp com o pedido pronto. A equipe confirma o horário.') }}</small>
-          <svg viewBox="0 0 300 130" aria-hidden="true"><path d="M30 118a120 120 0 0 1 240 0z" class="o-fill-verde" /><path d="M92 118a58 58 0 0 1 116 0z" class="o-fill-barro" /><path d="M110 118l40-76 40 76z" class="o-fill-claro" /><rect y="116" width="300" height="12" rx="6" class="o-fill-terra" /></svg>
+          <svg viewBox="0 -6 300 136" aria-hidden="true"><path d="M30 118a120 120 0 0 1 240 0z" class="o-fill-verde" /><path d="M92 118a58 58 0 0 1 116 0z" class="o-fill-barro" /><path d="M110 118l40-76 40 76z" class="o-fill-claro" /><rect y="116" width="300" height="12" rx="6" class="o-fill-terra" /></svg>
         </aside>
       </form>
       <div v-else role="status" class="o-booking__card o-booking__done o-stack"><h2 class="o-h2">Falta só enviar o pedido</h2><p>{{ when }}. Tema: {{ topic }}.</p><p class="o-muted">{{ channel === 'email' ? 'Abrimos o seu e-mail com o pedido.' : 'Abrimos o WhatsApp com o pedido.' }} Envie por lá e a equipe confirma o horário e manda o link da chamada.</p><button type="button" class="o-again" @click="sent = false">Trocar o horário</button></div>
