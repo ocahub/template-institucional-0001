@@ -1,6 +1,6 @@
 /**
- * Formulários de contato: o lead fica registrado no painel da empresa (que recebe o aviso) e o
- * WhatsApp dela abre com a mensagem pronta. Conta como lead no Analytics e no Meta (kit).
+ * Formulários de contato: o lead fica registrado no painel da empresa (que recebe o aviso) e a
+ * página confirma; o WhatsApp é um botão opcional. Conta como lead no Analytics e no Meta (kit).
  */
 export function useLead() {
   const lead = useRhLead()
