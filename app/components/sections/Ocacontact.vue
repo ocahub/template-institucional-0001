@@ -1,18 +1,18 @@
 <script setup lang="ts">
 // Contato do visual Oca: título e canais (WhatsApp e e-mail da loja, e a demonstração) ao lado do
-// formulário, que abre o WhatsApp ou o e-mail com a mensagem pronta.
+// formulário, que registra o lead no painel e abre o WhatsApp com a mensagem pronta.
 const props = defineProps<{ section: { id: string, props: Record<string, any> } }>()
 const p = computed(() => props.section.props)
 const { editing } = useRhSite()
 const company = useRhCompany()
 const v = computed(() => company.values.value)
-const { channel, send } = useLead()
+const { state, status, whatsapp, reset, submit: record } = useLead()
 const topics = computed(() => templateList(p.value.formTopics))
-const form = reactive({ name: '', email: '', phone: '', topic: '', message: '', ok: false })
+const form = reactive({ name: '', email: '', phone: '', topic: '', message: '', website: '', ok: false })
 const sent = ref(false)
 function submit() {
   if (editing.value) return
-  send([company.text(p.value.formIntro) || 'Olá! Vim pelo site.', `Nome: ${form.name}`, `E-mail: ${form.email}`, form.phone && `WhatsApp: ${form.phone}`, form.topic && `Assunto: ${form.topic}`, form.message && `Mensagem: ${form.message}`], form.topic, 'contato')
+  void record({ name: form.name, email: form.email, phone: form.phone, subject: form.topic, message: form.message, website: form.website }, [company.text(p.value.formIntro) || 'Olá! Vim pelo site.', `Nome: ${form.name}`, `E-mail: ${form.email}`, form.phone && `WhatsApp: ${form.phone}`, form.topic && `Assunto: ${form.topic}`, form.message && `Mensagem: ${form.message}`], 'contato')
   sent.value = true
 }
 </script>
@@ -34,10 +34,11 @@ function submit() {
           <label v-if="topics.length">Sobre o que vamos falar?<select v-model="form.topic"><option value="" disabled>Escolha</option><option v-for="t in topics" :key="t">{{ t }}</option></select></label>
           <label>Mensagem<textarea v-model="form.message" rows="5" /></label>
           <label class="i-check"><input v-model="form.ok" type="checkbox" required><RhText path="formConsent" :value="p.formConsent" ph="Concordo com o uso dos meus dados para o contato." /></label>
+          <input v-model="form.website" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
           <button class="o-submit" type="submit"><RhText path="formButton" :value="p.formButton" ph="Enviar" /></button>
-          <small v-if="channel" class="o-muted">{{ channel === 'whatsapp' ? 'Abrimos o WhatsApp com a mensagem pronta. É só tocar em enviar.' : 'Abrimos o seu e-mail com a mensagem pronta. É só enviar.' }}</small>
+          <small v-if="whatsapp" class="o-muted">Ao enviar, também abrimos o WhatsApp com a sua mensagem.</small>
         </template>
-        <div v-else role="status" class="o-stack"><h2 class="o-h3">Falta só enviar</h2><p class="o-muted">{{ channel === 'whatsapp' ? 'Abrimos o WhatsApp com a sua mensagem. Toque em enviar por lá para ela chegar até nós.' : 'Abrimos o seu e-mail com a mensagem. Envie por lá para ela chegar até nós.' }}</p><button type="button" class="o-again" @click="sent = false">Voltar ao formulário</button></div>
+        <div v-else role="status" class="o-stack"><h2 class="o-h3">{{ state === 'failed' ? 'Falta só enviar' : state === 'sending' ? 'Enviando...' : 'Mensagem enviada' }}</h2><p class="o-muted">{{ status }}</p><button type="button" class="o-again" @click="sent = false; reset()">Voltar ao formulário</button></div>
       </form>
     </div>
   </section>
