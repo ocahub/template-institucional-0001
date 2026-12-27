@@ -186,7 +186,7 @@ a.o-price:hover b { text-decoration: underline; text-underline-offset: 4px; }
 .tpl--oca .i-btn { border-radius: 99px; font-weight: 600; } .tpl--oca .i-btn--accent, .tpl--oca .i-btn--primary { background: var(--o-escuro); color: #fff; box-shadow: none; } .tpl--oca .i-pagehead .i-btn--accent { background: var(--o-mostarda); color: var(--o-tinta); }
 .tpl--oca .i-pagehead { background: var(--o-escuro); color: #fff; padding: 64px 0 84px; } .tpl--oca .i-pagehead .i-morros { display: none; } .tpl--oca .i-pagehead h1 { color: #fff; text-transform: uppercase; } .tpl--oca .i-pagehead h1 em { color: var(--o-ouro); } .tpl--oca .i-pagehead :is(.i-lead, .i-crumbs) { color: color-mix(in srgb, #fff 82%, var(--o-escuro)); } .tpl--oca .i-pagehead .i-eyebrow { color: var(--o-ouro); }
 .tpl--oca .i-plans { grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
-.tpl--oca .i-foot { background: var(--o-claro); color: var(--o-tinta); } .tpl--oca .i-foot :is(h5, a, p, span, .i-brand) { color: rgb(var(--i-ink-2)); } .tpl--oca .i-foot :is(h5, .i-brand) { color: var(--o-tinta); } .tpl--oca .i-foot h5 { font-size: 15px; letter-spacing: 0; text-transform: none; } .tpl--oca .i-foot .i-brand__wm span { color: var(--o-verde); } .tpl--oca .i-legal { border-color: var(--o-linha); max-width: 1160px; margin-left: auto; margin-right: auto; padding-left: 0; padding-right: 0; } .tpl--oca .i-foot .i-wa { color: #fff; }
+.tpl--oca .i-foot { background: var(--o-claro); color: var(--o-tinta); } .tpl--oca .i-foot :is(h5, a, p, span, .i-brand) { color: rgb(var(--i-ink-2)); } .tpl--oca .i-foot :is(h5, .i-brand) { color: var(--o-tinta); } .tpl--oca .i-foot h5 { font-size: 15px; letter-spacing: 0; text-transform: none; } .tpl--oca .i-foot .i-brand__wm span { color: var(--o-verde); } .tpl--oca .i-legal { border-color: var(--o-linha); max-width: 1160px; margin-left: auto; margin-right: auto; padding-left: 0; padding-right: 0; width: calc(100% - 48px); } .tpl--oca .i-foot .i-wa { color: #fff; }
 .tpl--oca .rh-blog { padding-top: 56px; padding-bottom: 88px; } .tpl--oca .rh-blog-card { background: #fff; border: 0; border-radius: 24px; overflow: hidden; } .tpl--oca .rh-chip { border-radius: 99px; } .tpl--oca .rh-chip--on { background: var(--o-escuro); color: #fff; }
 
 @media (max-width: 1100px) { .o-iconlist { grid-template-columns: 1fr 1fr; } .o-booking__card { grid-template-columns: 1fr; } }
@@ -198,7 +198,7 @@ a.o-price:hover b { text-decoration: underline; text-underline-offset: 4px; }
   .o-tour__bar > div { flex-wrap: nowrap; overflow-x: auto; } .o-tour__bar button { flex: none; } .o-tour__side img { height: 280px; flex: none; } .o-photo { height: 340px; }
 }
 @media (max-width: 600px) {
-  .tpl--oca .i-nav__cta .i-btn { display: none; } .tpl--oca .i-legal { margin-left: 24px; margin-right: 24px; }
+  .tpl--oca .i-nav__cta .i-btn { display: none; }
   .o-iconlist, .o-wins, .o-boxes, .o-naming, .o-form__two { grid-template-columns: 1fr; } .o-form, .o-booking__main, .o-booking aside, .o-booking__done { padding: 28px 20px; }
   .o-note { font-size: 12px; padding: 10px 12px; } .o-btn { font-size: 15px; } .o-btn > span { padding: 15px 18px; } .o-tour__stage { padding: 20px 14px; border-radius: 24px; } .o-demo__row, .o-demo__top { padding-left: 16px; padding-right: 16px; } .o-naming > div { padding: 28px 24px; } .o-channel { padding: 22px 20px; } .o-channel b { font-size: 19px; }
 }
