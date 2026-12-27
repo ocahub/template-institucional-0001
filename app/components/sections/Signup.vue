@@ -40,11 +40,24 @@ const current = computed(() => shown.value.length === 1 ? shown.value[0] : shown
 const fromPrice = (m: Module) => Math.min(...m.plans.map(pl => pl.monthlyFee))
 const adhesion = computed(() => plan.value?.adhesionAmount ?? 0)
 
+/** Os conflitos do cadastro num texto para quem está de fora, com o que fazer. */
+const conflicts: Record<string, string> = {
+  DUPLICATE_TENANT_CNPJ: 'Este CNPJ já tem conta. Entre no painel com o e-mail do cadastro ou fale com a gente.',
+  DUPLICATE_TENANT_SLUG: 'Já existe uma empresa com este nome. Volte e use um nome um pouco diferente.',
+  TOO_MANY_SIGNUPS: 'Muitas tentativas de cadastro a partir desta rede. Tente de novo em uma hora.'
+}
+function friendly(e: { errorCode?: string, message?: string, fieldErrors?: Record<string, string> } | null) {
+  if (e?.errorCode && conflicts[e.errorCode]) return conflicts[e.errorCode]
+  if (e?.fieldErrors?.ownerEmail && /conta|exist|cadastrad/i.test(e.fieldErrors.ownerEmail)) return 'Este e-mail já tem conta. Entre no painel com ele ou volte e use outro e-mail.'
+  return e?.message
+}
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const r = await fetch(`${api.value}${path}`, { ...init, headers: { 'Content-Type': 'application/json', ...(init?.headers ?? {}) } })
+    .catch(() => { throw new Error('Não foi possível falar com o sistema agora. Confira sua internet e tente de novo, ou fale com a gente.') })
   const text = await r.text()
   const body = text ? JSON.parse(text) : null
-  if (!r.ok) throw new Error(body?.message || 'Não foi possível concluir agora. Tente de novo em instantes.')
+  if (!r.ok) throw new Error(friendly(body) || 'Não foi possível concluir agora. Tente de novo em instantes.')
   return body as T
 }
 
