@@ -13,6 +13,7 @@ const { editing } = useRhSite()
       <div class="o-segments">
         <component :is="editing || !it.link ? 'div' : TButton" v-for="(it, i) in p.items" :key="i" :link="editing ? undefined : it.link" source="sistemas" :class="`o-bg-${it.color || 'mostarda'}`">
           <img v-if="it.image" :src="it.image" :alt="it.imageAlt || ''" :style="{ objectPosition: it.focus || undefined }" loading="lazy">
+          <div v-else-if="it.art" class="o-segments__art"><OcaArt :kind="it.art" /></div>
           <RhText tag="b" :path="`items.${i}.title`" :value="it.title" ph="Nome" /><RhText tag="span" :path="`items.${i}.text`" :value="it.text" ph="Frase" />
         </component>
       </div>

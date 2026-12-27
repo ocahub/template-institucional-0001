@@ -154,6 +154,9 @@ a.o-price:hover b { text-decoration: underline; text-underline-offset: 4px; }
 .o-art--areas { background: #fff; border-radius: 18px; overflow: hidden; box-shadow: 0 18px 40px rgb(var(--i-dark) / .28); padding-bottom: 12px; } .o-art--areas h4 { background: var(--o-escuro); color: #fff; padding: 26px 24px; font-size: 21px; margin-bottom: 8px; } .o-art--areas p { margin: 0 24px; padding: 14px 0; border-top: 1px solid rgb(var(--i-soft-2)); } .o-art--areas h4 + p { border: 0; }
 .o-art--mapa { position: relative; width: 220px; margin-top: -90px; background: var(--o-tinta); border-radius: 50%; padding: 10px; }
 
+.o-sys__art > :is(.o-art, .o-art--mapa):first-child { margin: auto 0; } .o-sys__art:not(:has(img)) { padding: 32px 0; min-height: 420px; }
+.o-segments__art { height: 190px; border-radius: 14px; overflow: hidden; display: grid; place-items: center; background: rgb(var(--i-dark) / .16); } .o-segments__art > * { zoom: .56; margin: 0; }
+
 /* Contato e demonstração */
 .o-contact { background: linear-gradient(var(--o-escuro) 0 560px, var(--o-claro) 560px); padding: 72px 0 88px; font-size: 17px; } .o-contact .o-cols { align-items: start; }
 .o-contact__left { color: #fff; } .o-contact__left .o-side { margin-bottom: 16px; }

@@ -5199,6 +5199,33 @@
               "help": "Ex.: 50% 20% (horizontal e vertical)."
             },
             {
+              "key": "art",
+              "label": "Ilustração (sem foto)",
+              "type": "select",
+              "options": [
+                {
+                  "value": "",
+                  "label": "Nenhuma"
+                },
+                {
+                  "value": "imoveis",
+                  "label": "Busca de imóveis"
+                },
+                {
+                  "value": "producao",
+                  "label": "Ordem de serviço"
+                },
+                {
+                  "value": "mapa",
+                  "label": "Mapa astral"
+                },
+                {
+                  "value": "areas",
+                  "label": "Áreas de atuação"
+                }
+              ]
+            },
+            {
               "key": "color",
               "label": "Cor",
               "type": "select",
@@ -5261,7 +5288,8 @@
             "color": "mostarda",
             "title": "Novo segmento",
             "text": "",
-            "link": ""
+            "link": "",
+            "art": ""
           }
         }
       ]
@@ -7034,8 +7062,8 @@
       "button": "Falar com a equipe",
       "link": "/contato",
       "phoneLabel": "Fale no WhatsApp",
-      "image": "/_template/img/oca/balcao.jpg",
-      "imageAlt": "Atendente de avental verde sorri ao receber uma cliente no balcão de um café",
+      "image": "/_template/img/mesa-artesa.jpg",
+      "imageAlt": "Artesã trabalhando na bancada do ateliê",
       "float1Title": "",
       "float1Text": "",
       "float2Title": "",
@@ -7081,10 +7109,10 @@
     },
     "mosaic": {
       "anchor": "",
-      "image": "/_template/img/oca/ceramista.jpg",
-      "imageAlt": "Ceramista confere as peças da oficina com um tablet na mão",
-      "image2": "/_template/img/oca/torno.jpg",
-      "image2Alt": "Mãos moldando um vaso de barro no torno",
+      "image": "/_template/img/artesa-vaso.jpg",
+      "imageAlt": "Mãos de uma artesã moldando um vaso de barro",
+      "image2": "/_template/img/torno.jpg",
+      "image2Alt": "Torno de cerâmica com argila e ferramentas",
       "number": "",
       "numberText": "",
       "title": "Quem somos",
@@ -7126,8 +7154,8 @@
       "text": "",
       "items": [
         {
-          "image": "/_template/img/oca/recepcao.jpg",
-          "imageAlt": "Recepcionista de um salão sorri para a cliente no balcão",
+          "image": "/_template/img/analytics.jpg",
+          "imageAlt": "Notebook e celular com gráficos de resultados sobre a mesa",
           "focus": "",
           "color": "mostarda",
           "title": "Serviços",
@@ -7135,8 +7163,8 @@
           "link": ""
         },
         {
-          "image": "/_template/img/oca/advogadas.jpg",
-          "imageAlt": "Duas mulheres em reunião",
+          "image": "/_template/img/reuniao.jpg",
+          "imageAlt": "Equipe conversa em volta de uma mesa",
           "focus": "",
           "color": "barro",
           "title": "Escritórios",
@@ -7183,8 +7211,8 @@
     },
     "phototext": {
       "anchor": "",
-      "image": "/_template/img/oca/equipe.jpg",
-      "imageAlt": "Três pessoas riem juntas em volta de uma mesa com notebooks",
+      "image": "/_template/img/reuniao.jpg",
+      "imageAlt": "Equipe conversa em volta de uma mesa",
       "title": "Nossa história",
       "text": "Conte como a empresa começou."
     },
@@ -7216,8 +7244,8 @@
       "button": "Falar com a equipe",
       "link": "/contato",
       "winsTitle": "O que muda no seu dia",
-      "image": "/_template/img/oca/recepcao.jpg",
-      "imageAlt": "Recepcionista de um salão sorri para a cliente no balcão",
+      "image": "/_template/img/analytics.jpg",
+      "imageAlt": "Notebook e celular com gráficos de resultados sobre a mesa",
       "stepsTitle": "Como funciona",
       "withLabel": "Trabalha junto com",
       "items": [
@@ -7247,8 +7275,8 @@
           "price": "",
           "button": "Falar com a equipe",
           "link": "/contato",
-          "image": "/_template/img/oca/imobiliaria.jpg",
-          "imageAlt": "Corretora apresenta um imóvel a um casal",
+          "image": "/_template/img/reuniao.jpg",
+          "imageAlt": "Equipe conversa em volta de uma mesa",
           "focus": "50% 20%",
           "color": "mostarda",
           "art": ""
