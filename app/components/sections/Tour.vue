@@ -13,7 +13,34 @@ function fromHash() {
   const i = items.value.findIndex(it => it.anchor && `#${it.anchor}` === route.hash)
   if (i >= 0) sel.value = i
 }
-onMounted(fromHash)
+// A barra fica sempre em uma linha: quando não cabe, rola de lado, com o módulo aberto no
+// centro e a ponta esmaecida avisando que há mais.
+const bar = ref<HTMLElement>()
+const more = reactive({ before: false, after: false })
+function edges() {
+  const el = bar.value
+  if (!el) return
+  more.before = el.scrollLeft > 4
+  more.after = el.scrollLeft + el.clientWidth < el.scrollWidth - 4
+}
+function center(smooth = true) {
+  const el = bar.value
+  const b = el?.children[sel.value] as HTMLElement | undefined
+  if (!el || !b) return
+  const left = b.getBoundingClientRect().left - el.getBoundingClientRect().left + el.scrollLeft - (el.clientWidth - b.offsetWidth) / 2
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
+  el.scrollTo({ left, behavior: smooth && !calm ? 'smooth' : 'auto' })
+  edges()
+}
+let sizes: ResizeObserver | undefined
+onMounted(async () => {
+  fromHash()
+  await nextTick()
+  center(false)
+  if (bar.value) { sizes = new ResizeObserver(() => center(false)); sizes.observe(bar.value) }
+})
+onBeforeUnmount(() => sizes?.disconnect())
+watch(sel, () => nextTick(() => center()))
 watch(() => route.hash, fromHash)
 function pick(i: number) {
   sel.value = i
@@ -26,7 +53,7 @@ const tone = (t?: string) => ({ verde: 'g', amarelo: 'm' } as Record<string, str
 
 <template>
   <div class="o-tour">
-    <div class="o-tour__bar"><div class="o-wrap" role="group" aria-label="Escolha o módulo"><button v-for="(it, i) in items" :key="i" type="button" :aria-pressed="sel === i" @click="pick(i)">{{ company.text(it.name) }}</button></div></div>
+    <div class="o-tour__bar"><div ref="bar" class="o-wrap" :class="{ 'is-before': more.before, 'is-after': more.after }" role="group" aria-label="Escolha o módulo" @scroll.passive="edges"><button v-for="(it, i) in items" :key="i" type="button" :aria-pressed="sel === i" @click="pick(i)">{{ company.text(it.name) }}</button></div></div>
     <div v-for="(it, i) in items" v-show="sel === i" :key="i">
       <section class="o-tour__hero">
         <div class="o-wrap o-cols">
