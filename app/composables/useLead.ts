@@ -1,16 +1,11 @@
 /**
- * Envio de um pedido pelo site: nada fica guardado no servidor. Abre o WhatsApp da empresa
- * (ou o e-mail, sem WhatsApp) com a mensagem pronta e conta como lead (generate_lead).
+ * Formulários de contato: o lead fica registrado no painel da empresa (que recebe o aviso) e o
+ * WhatsApp dela abre com a mensagem pronta. Conta como lead no Analytics e no Meta (kit).
  */
 export function useLead() {
-  const company = useRhCompany()
-  const channel = computed(() => (company.values.value.whatsapp ? 'whatsapp' : company.values.value.email ? 'email' : ''))
-  function send(lines: (string | false | undefined)[], subject: string, origem: string, method = 'formulario') {
-    const text = lines.filter(Boolean).join('\n')
-    rhTrack('generate_lead', { method, origem, assunto: subject || undefined })
-    const email = company.values.value.email
-    const url = company.whatsappUrl(text) || (email ? `mailto:${email}?subject=${encodeURIComponent(subject || 'Contato pelo site')}&body=${encodeURIComponent(text)}` : '')
-    if (url) window.open(url, '_blank', 'noopener')
+  const lead = useRhLead()
+  function submit(input: Parameters<typeof lead.send>[0], lines: (string | false | undefined)[], source: string, method?: string) {
+    return lead.send(input, { text: lines.filter(Boolean).join('\n'), source, method })
   }
-  return { channel, send }
+  return { ...lead, submit }
 }

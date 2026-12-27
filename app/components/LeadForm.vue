@@ -1,36 +1,35 @@
 <script setup lang="ts">
 /**
- * Formulário de contato (demonstração, orçamento): não guarda nada no servidor. Ao enviar,
- * abre o WhatsApp da empresa (ou o e-mail, sem WhatsApp) com a mensagem já escrita, e o
- * envio conta como lead no Analytics/Meta (generate_lead, método "formulario").
+ * Formulário de contato (demonstração, orçamento): registra o lead no painel da empresa e abre
+ * o WhatsApp dela com a mensagem já escrita. Conta como lead no Analytics/Meta (generate_lead).
  */
 const props = withDefaults(defineProps<{ p: Record<string, any>, source?: string, light?: boolean }>(), { source: 'formulario', light: false })
 const { editing } = useRhSite()
 const company = useRhCompany()
-const form = reactive({ name: '', company: '', email: '', phone: '', segment: '', topic: '', message: '', ok: false })
+const form = reactive({ name: '', company: '', email: '', phone: '', segment: '', topic: '', message: '', website: '', ok: false })
 const topics = computed(() => templateList(props.p.formTopics))
 const segments = computed(() => templateList(props.p.formSegments))
-const sent = ref(false)
-const channel = computed(() => (company.values.value.whatsapp ? 'whatsapp' : company.values.value.email ? 'email' : ''))
+const { submit: record, state, status, whatsapp } = useLead()
 
 function submit() {
   if (editing.value) return
-  const lines = [
-    company.text(props.p.formIntro) || 'Olá! Vim pelo site.',
-    `Nome: ${form.name}`,
-    form.company && `Empresa: ${form.company}`,
-    `E-mail: ${form.email}`,
-    form.phone && `WhatsApp: ${form.phone}`,
-    form.segment && `Segmento: ${form.segment}`,
-    form.topic && `Assunto: ${form.topic}`,
-    form.message && `Mensagem: ${form.message}`
-  ].filter(Boolean).join('\n')
-  rhTrack('generate_lead', { method: 'formulario', origem: props.source, assunto: form.topic || undefined })
-  const wa = company.whatsappUrl(lines)
-  const email = company.values.value.email
-  const url = wa || (email ? `mailto:${email}?subject=${encodeURIComponent(form.topic || 'Contato pelo site')}&body=${encodeURIComponent(lines)}` : '')
-  if (url) window.open(url, '_blank', 'noopener')
-  sent.value = true
+  void record(
+    {
+      name: form.name, email: form.email, phone: form.phone, subject: form.topic, website: form.website,
+      message: [form.company && `Empresa: ${form.company}`, form.segment && `Segmento: ${form.segment}`, form.message].filter(Boolean).join('\n')
+    },
+    [
+      company.text(props.p.formIntro) || 'Olá! Vim pelo site.',
+      `Nome: ${form.name}`,
+      form.company && `Empresa: ${form.company}`,
+      `E-mail: ${form.email}`,
+      form.phone && `WhatsApp: ${form.phone}`,
+      form.segment && `Segmento: ${form.segment}`,
+      form.topic && `Assunto: ${form.topic}`,
+      form.message && `Mensagem: ${form.message}`
+    ],
+    props.source
+  )
 }
 </script>
 
@@ -52,8 +51,9 @@ function submit() {
     <p v-if="editing" class="i-hint">Assuntos e segmentos: um por linha, no painel ao lado.</p>
     <label v-if="p.formMessage !== 'nao'" class="i-f">Mensagem<textarea v-model="form.message" rows="3" placeholder="Conte um pouco do seu negócio" /></label>
     <label class="i-check"><input v-model="form.ok" type="checkbox" required> <RhText path="formConsent" :value="p.formConsent" ph="Concordo com o uso dos meus dados para o contato." /></label>
-    <button class="i-btn i-btn--primary i-btn--full" type="submit"><RhText path="formButton" :value="p.formButton" ph="Enviar" /></button>
-    <p v-if="sent" class="i-ok" role="status">{{ channel === 'whatsapp' ? 'Abrimos o WhatsApp com a sua mensagem. É só tocar em enviar.' : channel === 'email' ? 'Abrimos o seu e-mail com a mensagem pronta. É só enviar.' : 'Obrigado! Entraremos em contato.' }}</p>
-    <p v-else class="i-form__note">{{ channel === 'whatsapp' ? 'Ao enviar, abrimos o WhatsApp com a sua mensagem.' : channel === 'email' ? 'Ao enviar, abrimos o seu e-mail com a mensagem.' : '' }}</p>
+    <button class="i-btn i-btn--primary i-btn--full" type="submit" :disabled="state === 'sending'"><RhText path="formButton" :value="p.formButton" ph="Enviar" /></button>
+    <input v-model="form.website" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+    <p v-if="state" class="i-ok" role="status">{{ status }}</p>
+    <p v-else-if="whatsapp" class="i-form__note">Ao enviar, também abrimos o WhatsApp com a sua mensagem.</p>
   </form>
 </template>
