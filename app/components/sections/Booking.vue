@@ -1,11 +1,11 @@
 <script setup lang="ts">
 // Pedido de demonstração: tema, dia e horário de preferência e contato. O pedido fica
-// registrado no painel e abre o WhatsApp; a equipe confirma. Não reserva a agenda, e o texto diz isso.
+// registrado no painel; a equipe confirma. Não reserva a agenda, e o texto diz isso.
 const props = defineProps<{ section: { id: string, props: Record<string, any> } }>()
 const p = computed(() => props.section.props)
 const { editing } = useRhSite()
 const company = useRhCompany()
-const { state, whatsapp, submit: record } = useLead()
+const { state, status, continueUrl, submit: record } = useLead()
 const topics = computed(() => templateList(p.value.topics))
 const hours = computed(() => templateList(p.value.hours))
 const W = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado']
@@ -71,7 +71,7 @@ function submit() {
           <svg viewBox="0 -6 300 136" aria-hidden="true"><path d="M30 118a120 120 0 0 1 240 0z" class="o-fill-verde" /><path d="M92 118a58 58 0 0 1 116 0z" class="o-fill-barro" /><path d="M110 118l40-76 40 76z" class="o-fill-claro" /><rect y="116" width="300" height="12" rx="6" class="o-fill-terra" /></svg>
         </aside>
       </form>
-      <div v-else role="status" class="o-booking__card o-booking__done o-stack"><h2 class="o-h2">{{ state === 'failed' ? 'Falta só enviar o pedido' : state === 'sending' ? 'Enviando o pedido...' : 'Recebemos o seu pedido' }}</h2><p>{{ when }}. Tema: {{ topic }}.</p><p class="o-muted">{{ state === 'failed' ? `Abrimos o ${whatsapp ? 'WhatsApp' : 'seu e-mail'} com o pedido. Envie por lá e a equipe confirma o horário e manda o link da chamada.` : 'A equipe confirma o horário e manda o link da chamada.' }}</p><button type="button" class="o-again" @click="sent = false">Trocar o horário</button></div>
+      <div v-else role="status" class="o-booking__card o-booking__done o-stack"><h2 class="o-h2">{{ state === 'failed' ? 'Falta só enviar o pedido' : state === 'sending' ? 'Enviando o pedido...' : 'Recebemos o seu pedido' }}</h2><p>{{ when }}. Tema: {{ topic }}.</p><p class="o-muted">{{ state === 'failed' ? status : 'A equipe confirma o horário e manda o link da chamada.' }}</p><a v-if="continueUrl" :href="continueUrl" target="_blank" rel="noopener" data-rh-lead="off" class="o-submit">Continuar no WhatsApp</a><button type="button" class="o-again" @click="sent = false">Trocar o horário</button></div>
     </div>
   </section>
 </template>

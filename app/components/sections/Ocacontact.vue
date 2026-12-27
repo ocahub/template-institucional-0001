@@ -1,12 +1,12 @@
 <script setup lang="ts">
 // Contato do visual Oca: título e canais (WhatsApp e e-mail da loja, e a demonstração) ao lado do
-// formulário, que registra o lead no painel e abre o WhatsApp com a mensagem pronta.
+// formulário, que registra o lead no painel; o WhatsApp é opcional depois do envio.
 const props = defineProps<{ section: { id: string, props: Record<string, any> } }>()
 const p = computed(() => props.section.props)
 const { editing } = useRhSite()
 const company = useRhCompany()
 const v = computed(() => company.values.value)
-const { state, status, whatsapp, reset, submit: record } = useLead()
+const { state, status, continueUrl, reset, submit: record } = useLead()
 const topics = computed(() => templateList(p.value.formTopics))
 const form = reactive({ name: '', email: '', phone: '', topic: '', message: '', website: '', ok: false })
 const sent = ref(false)
@@ -36,9 +36,8 @@ function submit() {
           <label class="i-check"><input v-model="form.ok" type="checkbox" required><RhText path="formConsent" :value="p.formConsent" ph="Concordo com o uso dos meus dados para o contato." /></label>
           <input v-model="form.website" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
           <button class="o-submit" type="submit"><RhText path="formButton" :value="p.formButton" ph="Enviar" /></button>
-          <small v-if="whatsapp" class="o-muted">Ao enviar, também abrimos o WhatsApp com a sua mensagem.</small>
         </template>
-        <div v-else role="status" class="o-stack"><h2 class="o-h3">{{ state === 'failed' ? 'Falta só enviar' : state === 'sending' ? 'Enviando...' : 'Mensagem enviada' }}</h2><p class="o-muted">{{ status }}</p><button type="button" class="o-again" @click="sent = false; reset()">Voltar ao formulário</button></div>
+        <div v-else role="status" class="o-stack"><h2 class="o-h3">{{ state === 'failed' ? 'Falta só enviar' : state === 'sending' ? 'Enviando...' : 'Mensagem enviada' }}</h2><p class="o-muted">{{ status }}</p><a v-if="continueUrl" :href="continueUrl" target="_blank" rel="noopener" data-rh-lead="off" class="o-submit">Continuar no WhatsApp</a><button type="button" class="o-again" @click="sent = false; reset()">Voltar ao formulário</button></div>
       </form>
     </div>
   </section>
