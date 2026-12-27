@@ -27,7 +27,7 @@ export default defineNuxtConfig({
     '~/components'
   ],
 
-  css: ['~/assets/css/template.css'],
+  css: ['~/assets/css/template.css', '~/assets/css/oca.css'],
 
   app: {
     head: {
