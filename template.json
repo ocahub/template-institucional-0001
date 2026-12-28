@@ -13,6 +13,7 @@
     "Conteúdo",
     "Contato"
   ],
+  "email": {"layout": "FAIXA", "header": "#ffffff", "page": "soft", "accent": "primary", "ink": "ink"},
   "theme": {
     "palettes": [
       {
